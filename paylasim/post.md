@@ -6,5 +6,6 @@ Uygulamada beş farklı bilişsel oyun var: Renk Tuzağı, Desen Hafızası, Hı
 
 Projeyi Antigravity ile geliştirdim, temel arayüz ve oyun tanımı kontrollerini tests/smoke.mjs ile doğruladım. Benim için en öğretici kısım, doğrudan özellik eklemek yerine önce gerçek kullanıcı yorumlarını sayılara döküp hangi problemi çözeceğime karar vermek oldu.
 
+Tanıtım videosu: https://youtube.com/shorts/LFyDi4Mzj9g
 Kaynak kod: https://github.com/SHdikici/zihin-atolyesi
 Canlı demo: https://zihin-atolyesi.vercel.app
