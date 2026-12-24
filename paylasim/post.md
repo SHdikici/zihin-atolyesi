@@ -1,19 +1,10 @@
-Yazılım Gerçekleme ve Test dersinde hocamız Dr. Öğr. Üyesi Nurettin Şenyer'in verdiği Ödev 2 kapsamında, seyyah/challenge1 reposundaki 49.703 gerçek Lumosity kullanıcı yorumunu analiz ettim ve düşük puanlı (1–3★) 8.727 yorumdaki en sık şikâyetlere çözüm üreten bir uygulama geliştirdim: ZihinAtölyesi 🧠
+Yazılım Gerçekleme ve Test dersinde hocamız Dr. Öğr. Üyesi Nurettin Şenyer'in verdiği ikinci ödevde, seyyah/challenge1 reposundaki 49.703 Lumosity kullanıcı yorumunu inceledim. Düşük puanlı (1–3 yıldız) 8.727 yorumda sorunların çok net tekrarlandığını gördüm: %43,1'i ücret ve paywall duvarından, %12,2'si hesap ve ilerleme kaybından, %9,8'i ise oyunları değiştirememekten şikâyet ediyor.
 
-📊 Analizden öne çıkanlar:
-• %43,1 (3.765 yorum) ücret / paywall / abonelik
-• %12,2 (1.068 yorum) hesap / giriş / ilerleme kaybı
-• %9,8 (854 yorum) oyun çeşitliliği / değiştirememe
-• %8,4 (737 yorum) hata / donma / yavaşlık
-• %3,5 (309 yorum) çevrimdışı kullanım eksikliği
+Bu şikâyetlere doğrudan karşılık veren sade bir web uygulaması geliştirdim: ZihinAtölyesi.
 
-🎯 Geliştirdiğim çözüm (ZihinAtölyesi):
-✅ 5 ücretsiz ve kilitsiz bilişsel oyun: Renk Tuzağı (Esneklik), Desen Hafızası (Hafıza), Hız Aritmetiği (Sayısal), Sıralı Sayılar (Dikkat), Tepki Refleksi (İşlem Hızı)
-🔄 Oyun değiştirme özgürlüğü: Sabit günlük 3 oyun dayatması yerine tüm oyunlar anında seçilebilir
-💾 Hesap yok, veri kaybı yok: İlerleme tarayıcıda (localStorage) tutuluyor, JSON yedek dışa/içe aktarılabiliyor
-⚡ Hafif ve çevrimdışı: Sıfır dış kütüphane, reklamsız, internetsiz çalışıyor
+Uygulamada beş farklı bilişsel oyun var: Renk Tuzağı, Desen Hafızası, Hız Aritmetiği, Sıralı Sayılar ve Tepki Refleksi. Hiçbiri kilitli değil; kullanıcı istediği oyunu seçip değiştirebiliyor. Hesap zorunluluğu ve reklam yok, skorlar tarayıcının localStorage belleğinde tutuluyor ve JSON olarak yedeklenebiliyor. Dış kütüphane kullanmadığım için hafif çalışıyor ve internet olmadan da açılıyor.
 
-Projeyi Antigravity ile geliştirdim ve temel DOM/veri/oyun doğrulamasını tests/smoke.mjs ile yaptım.
+Projeyi Antigravity ile geliştirdim, temel arayüz ve oyun tanımı kontrollerini tests/smoke.mjs ile doğruladım. Benim için en öğretici kısım, doğrudan özellik eklemek yerine önce gerçek kullanıcı yorumlarını sayılara döküp hangi problemi çözeceğime karar vermek oldu.
 
-💻 Kaynak kod: https://github.com/SHdikici/zihin-atolyesi
-🌐 Hemen dene: https://zihin-atolyesi.vercel.app
+Kaynak kod: https://github.com/SHdikici/zihin-atolyesi
+Canlı demo: https://zihin-atolyesi.vercel.app
