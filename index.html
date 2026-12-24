@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZihinAtölyesi — Ücretsiz, Reklamsız, Çevrimdışı Bilişsel Egzersiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <div>
+          <strong>ZihinAtölyesi</strong>
+          <small>Ücretsiz • Reklamsız • Çevrimdışı</small>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Ana sekmeler">
+        <button class="tab-btn active" data-tab="oyunlar">Oyunlar</button>
+        <button class="tab-btn" data-tab="istatistik">İlerleme</button>
+        <button class="tab-btn" data-tab="analiz">Geri Bildirim Analizi</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="badge">YZM301 • Ödev 2 (Lumosity Analizi)</span>
+        <h1>Paywall yok, hesap zorunluluğu yok. Sadece 5 odak oyunu.</h1>
+        <p>
+          <code>seyyah/challenge1</code> içindeki <strong>49.703</strong> Lumosity
+          yorumundaki en büyük şikâyetleri çözmek için geliştirildi: tamamı ücretsiz,
+          istediğin oyunu değiştirebildiğin, verilerini tarayıcıda saklayan sade bir
+          egzersiz uygulaması.
+        </p>
+        <div class="hero-actions">
+          <button id="startDailyBtn" class="btn btn-primary">Günlük 3 oyunu başlat</button>
+          <button id="exportDataBtn" class="btn btn-secondary">Yedek indir (JSON)</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Özet istatistik">
+        <div class="mini-stat">
+          <span class="mini-label">Toplam Oturum</span>
+          <strong id="statTotalPlays">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">Günlük Seri</span>
+          <strong id="statStreak">0 gün</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">Açık Oyun</span>
+          <strong>5 / 5</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-label">İnternet / Hesap</span>
+          <strong>Gerekmez</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Oyunlar -->
+    <section id="tab-oyunlar" class="tab-panel active">
+      <div class="section-head">
+        <div>
+          <h2>Oyun Kataloğu</h2>
+          <p>Hiçbir oyun kilitli değildir; istediğin zaman değiştirebilir ve tekrar oynayabilirsin.</p>
+        </div>
+        <button id="swapRandomBtn" class="btn btn-ghost">Rastgele 3'lü öner</button>
+      </div>
+      <div id="gameGrid" class="game-grid"></div>
+    </section>
+
+    <!-- Tab: İstatistik -->
+    <section id="tab-istatistik" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Kişisel İlerleme</h2>
+          <p>Tüm skorların yalnızca bu tarayıcıda (<code>localStorage</code>) saklanır. İstersen yedek al veya geri yükle.</p>
+        </div>
+        <div class="inline-actions">
+          <label class="btn btn-secondary file-label">
+            Yedek yükle
+            <input id="importDataInput" type="file" accept="application/json" hidden />
+          </label>
+          <button id="resetDataBtn" class="btn btn-danger">Verileri sıfırla</button>
+        </div>
+      </div>
+
+      <div id="skillChart" class="card chart-card"></div>
+      <div class="card">
+        <h3>Son Oturumlar</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Oyun</th>
+                <th>Alan</th>
+                <th>Skor</th>
+                <th>Detay</th>
+                <th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Analiz -->
+    <section id="tab-analiz" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h2>Lumosity Geri Bildirim Analizi</h2>
+          <p>Kaynak: <code>seyyah/challenge1/lumosity-feedbacks.md</code> — toplam <strong>49.703</strong> kullanıcı yorumu (8.727 adet 1–3★).</p>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="card">
+          <h3>Puan Dağılımı</h3>
+          <div class="bar-list" id="ratingBars"></div>
+        </div>
+        <div class="card">
+          <h3>1–3★ Yorumlarda En Sık Şikâyetler</h3>
+          <div class="bar-list" id="complaintBars"></div>
+        </div>
+      </div>
+
+      <div class="card solution-card">
+        <h3>Bu Uygulama Hangi Şikâyetleri Nasıl Çözüyor?</h3>
+        <div class="solution-grid">
+          <div>
+            <strong>Ücret / Paywall (%43,1)</strong>
+            <p>5 oyunun tamamı ücretsiz ve kilitli değil.</p>
+          </div>
+          <div>
+            <strong>Hesap & İlerleme Kaybı (%12,2)</strong>
+            <p>Giriş zorunluluğu yok; <code>localStorage</code> kaydı ve JSON yedek/geri yükleme var.</p>
+          </div>
+          <div>
+            <strong>Oyun Değiştirememe (%9,8)</strong>
+            <p>Sabit günlük 3 oyun dayatması yerine tüm oyunlar anında seçilebilir ve değiştirilebilir.</p>
+          </div>
+          <div>
+            <strong>Hata, Yavaşlık & Çevrimdışı (%8,4 / %3,5)</strong>
+            <p>Sıfır dış bağımlılık, hafif saf HTML/CSS/JS mimarisiyle anında açılır ve internetsiz çalışır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Oyun Modalı -->
+  <div id="gameModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="modalSkill" class="skill-pill"></span>
+          <h2 id="modalTitle">Oyun</h2>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Kapat">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      ZihinAtölyesi • Şener Hamza Dikici (YZM301 Ödev 2) • Veriler tarayıcıda saklanır.
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
